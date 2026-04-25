@@ -1,0 +1,52 @@
+name: gesturebeam_android
+description: Gesture-based file transfer — Android sender
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Gesture & camera
+  hand_detection: ^1.0.0          # MediaPipe hands — isolate-based, non-blocking
+  camera: ^0.10.5+9               # Live camera feed
+
+  # Networking
+  rhttp: ^0.13.0                  # Rust-backed HTTP client via FFI
+  wakelock_plus: ^1.1.4           # Prevent CPU throttling during transfer
+  web_socket_channel: ^2.4.0      # State sync WebSocket to desktop
+  shelf: ^1.4.1                   # Embedded HTTP server (for ping/ack endpoint)
+  shelf_router: ^1.1.4
+
+  # File handling
+  file_picker: ^8.0.0             # File selection dialog
+  path_provider: ^2.1.2
+  mime: ^1.0.5                    # MIME type detection
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.4
+
+  # UI
+  lottie: ^3.1.0                  # Grab/release animations
+  permission_handler: ^11.3.0
+  uuid: ^4.5.3
+  nsd: ^5.0.1
+  carp_multicast_lock: ^0.0.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  build_runner: ^2.4.8
+  riverpod_generator: ^2.3.9
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/models/gesture_recognizer.task
+    - assets/animations/grab.json
+    - assets/animations/release.json
+    - assets/animations/transfer_success.json
